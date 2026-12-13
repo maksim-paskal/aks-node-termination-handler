@@ -63,9 +63,9 @@ func main() {
 	})
 	if err != nil {
 		log.WithError(err).Error()
+	} else {
+		log.AddHook(hook)
 	}
-
-	log.AddHook(hook)
 
 	signalChanInterrupt := make(chan os.Signal, 1)
 	signal.Notify(signalChanInterrupt, syscall.SIGINT, syscall.SIGTERM)

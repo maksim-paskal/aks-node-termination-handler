@@ -27,10 +27,10 @@ jobs:
       - name: Remove Git Tags with Charts
         run: git tag -d $(git tag -l "helm-chart-*")
       - name: Run GoReleaser
-        uses: goreleaser/goreleaser-action@e435ccd777264be153ace6237001ef4d979d3a7a # v6
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
-          version: latest
+          version: v2.20.6
           # args: build --clean --skip=validate --snapshot
           args: release --clean
         env:
