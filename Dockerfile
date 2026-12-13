@@ -1,12 +1,19 @@
-FROM alpine:latest@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11
+FROM alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS base
+
+RUN apk upgrade --no-cache \
+&& apk add --no-cache ca-certificates-bundle \
+&& addgroup -g 30523 -S app \
+&& adduser -u 30523 -D -S -G app -s /sbin/nologin app
+
+# final image does not contain busybox/shell, only the binary and CA certificates
+FROM scratch
 
 WORKDIR /app/
 
+COPY --from=base /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY --from=base /etc/passwd /etc/passwd
+COPY --from=base /etc/group /etc/group
 COPY ./aks-node-termination-handler /app/aks-node-termination-handler
-
-RUN apk upgrade \
-&& addgroup -g 30523 -S app \
-&& adduser -u 30523 -D -S -G app app
 
 USER 30523
 

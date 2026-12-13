@@ -13,7 +13,7 @@ chart-lint:
 
 build:
 	git tag -d `git tag -l "helm-chart-*"`
-	go run github.com/goreleaser/goreleaser@latest build --clean --skip=validate --snapshot
+	go run github.com/goreleaser/goreleaser/v2@v2.20.6 build --clean --skip=validate --snapshot
 	mv ./dist/aks-node-termination-handler_linux_amd64_v1/aks-node-termination-handler aks-node-termination-handler
 	docker build --pull --push . -t $(image)
 
@@ -78,7 +78,7 @@ coverage:
 	go tool cover -html=coverage.out
 
 test-release:
-	go run github.com/goreleaser/goreleaser@latest release --snapshot --skip-publish --rm-dist
+	go run github.com/goreleaser/goreleaser/v2@v2.20.6 release --snapshot --skip=publish --clean
 
 heap:
 	go tool pprof -http=127.0.0.1:8080 http://localhost:17923/debug/pprof/heap
